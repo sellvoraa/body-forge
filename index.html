@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101512">
+<title>SELLVORAA | BODY FORGE Fitness Tracker</title>
+<meta name="description" content="BODY FORGE — a personal fitness tracker by SELLVORAA Digital Products. Track workouts, nutrition and progress.">
+<style>
+:root{--bg:#101512;--panel:#1b241e;--panel2:#222e26;--line:#344239;--green:#b5ff4a;--muted:#9aa99e;--white:#f4f7f2;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;font-weight:700}
+.app{max-width:1100px;margin:auto;padding:18px 16px 90px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{display:flex;gap:11px;align-items:center}.sellvoraabrand{display:flex;align-items:center;gap:7px;margin-bottom:5px;color:var(--white);font-size:10px;font-weight:900;letter-spacing:2px}.sellvoraasymbol{width:19px;height:19px;display:grid;place-items:center;background:var(--green);color:#101512;font-size:13px;font-weight:1000;clip-path:polygon(25% 0,100% 0,70% 38%,100% 70%,25% 100%,0 72%,43% 50%,0 25%)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}.logo{width:42px;height:42px;background:var(--green);color:#101512;border-radius:13px;display:grid;place-items:center;font-size:22px;font-weight:900}.brand strong{letter-spacing:1.4px;color:var(--green);font-size:19px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}.pill{border:1px solid var(--line);padding:7px 11px;border-radius:30px;color:var(--green);font-size:11px}
+h1{font-size:clamp(26px,5vw,38px);margin:8px 0 4px}h2{font-size:19px;margin:0 0 14px}h3{font-size:15px;margin:0 0 7px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 14px;margin-bottom:8px}.tabs button{white-space:nowrap;background:var(--panel);color:var(--muted);border:1px solid var(--line)}.tabs button.active{background:var(--green);color:#101512;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}.metric{font-size:28px;font-weight:800;margin:5px 0;color:var(--white)}.accent{color:var(--green)}.muted-label{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.bar{height:8px;background:#39463d;border-radius:20px;overflow:hidden;margin-top:10px}.bar span{height:100%;display:block;background:var(--green);border-radius:20px}.primary{background:var(--green);color:#101512}.secondary{background:#2b382f;color:var(--white);border:1px solid var(--line)}.danger{background:#442626;color:#ffb0b0}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#111a14;color:var(--white);border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap}.item{padding:12px;background:var(--panel2);border-radius:12px;margin:8px 0}.item strong{display:block}.tag{font-size:11px;color:var(--green)}.hidden{display:none!important}.food-row,.history-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.navhint{margin-top:20px;color:var(--muted);font-size:11px;text-align:center}.notice{padding:11px;border-radius:12px;background:#263523;color:#d7f6bd;font-size:12px;margin:10px 0}
+
+.onboarding{max-width:720px;margin:34px auto 24px;padding:24px;background:linear-gradient(145deg,#1b241e,#121a15);border:1px solid var(--line);border-radius:22px}
+.onboarding .eyebrow{color:var(--green);font-size:11px;font-weight:900;letter-spacing:2px}
+.onboarding h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:12px 0}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.feature{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:14px}
+.feature b{display:block;color:var(--green);margin-bottom:5px}
+.onboarding-form{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.onboarding-form .two{gap:10px}
+.profile-chip{display:inline-block;background:#263523;color:#d7f6bd;border:1px solid #40563b;border-radius:30px;padding:6px 10px;font-size:11px;margin-top:8px}
+@media(max-width:560px){.onboarding{padding:18px;margin:18px auto}.feature-grid{grid-template-columns:1fr}.feature{padding:11px}}
+
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.app{padding:14px 12px 90px}.metric{font-size:25px}}
+
+/* v0.5 visual polish */
+:root{color-scheme:dark;--shadow:0 14px 34px rgba(0,0,0,.22)}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 15% -10%,rgba(181,255,74,.075),transparent 34%),var(--bg)}
+button{transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease}
+button:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(0,0,0,.18)}
+button:active{transform:translateY(0) scale(.98)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.app{max-width:1160px;padding-top:22px}
+.top{padding:13px 15px;background:rgba(27,36,30,.82);border:1px solid rgba(52,66,57,.75);border-radius:18px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.logo{box-shadow:0 0 24px rgba(181,255,74,.15)}
+.brand strong{font-size:20px;letter-spacing:1.7px}
+.pill{background:rgba(181,255,74,.055)}
+.tabs{position:sticky;top:0;z-index:5;padding:10px 0 14px;background:linear-gradient(var(--bg) 75%,transparent)}
+.tabs button{padding:10px 16px;border-radius:999px;font-size:13px}
+.tabs button.active{box-shadow:0 5px 18px rgba(181,255,74,.15)}
+.page> .row:first-child{margin:8px 2px 18px}
+.page h2{letter-spacing:-.25px}
+.card{position:relative;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.12);transition:border-color .2s ease,transform .2s ease}
+.card:hover{border-color:#50634f}
+.grid>.card{min-height:124px;background:linear-gradient(145deg,var(--panel),#172019)}
+.metric{font-variant-numeric:tabular-nums;letter-spacing:-.8px}
+.muted-label{font-weight:800;letter-spacing:1.3px}
+.primary{box-shadow:0 5px 16px rgba(181,255,74,.10)}
+.secondary{background:linear-gradient(145deg,#2b382f,#243027)}
+.danger{border:1px solid rgba(255,119,119,.16)}
+.field label{font-weight:650}
+input,select,textarea{transition:border-color .16s ease,background .16s ease}
+input:hover,select:hover,textarea:hover{border-color:#526452}
+.food-row,.history-row{min-width:0}
+.food-row>div,.history-row>div{min-width:0;overflow-wrap:anywhere}
+.item{border:1px solid rgba(52,66,57,.55)}
+.notice{border:1px solid rgba(181,255,74,.15)}
+.onboarding{box-shadow:var(--shadow);background:radial-gradient(ellipse at 100% 0%,rgba(181,255,74,.11),transparent 45%),linear-gradient(145deg,#1b241e,#121a15)}
+.onboarding .primary{width:100%;margin-top:6px;padding:13px 16px}
+.feature{transition:transform .18s ease,border-color .18s ease}
+.feature:hover{transform:translateY(-2px);border-color:#627653}
+.navhint{padding:18px 0 6px;line-height:1.8}
+.empty-state{padding:18px 14px;border:1px dashed #405044;border-radius:13px;background:rgba(34,46,38,.35);color:var(--muted);text-align:center;font-size:13px}
+.empty-state strong{display:block;color:var(--white);margin-bottom:4px}
+@media(max-width:720px){
+ .app{padding:12px 10px 70px}
+ .top{padding:11px;border-radius:15px;margin-bottom:14px}
+ .brand strong{font-size:17px}
+ .tabs{margin-left:-2px;margin-right:-2px;gap:6px}
+ .tabs button{padding:9px 13px;font-size:12px}
+ .card{padding:14px;border-radius:15px}
+ .grid>.card{min-height:112px}
+ .metric{font-size:24px}
+ .page>.row:first-child{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">BF</div><div><div class="sellvoraabrand"><span class="sellvoraasymbol">S</span> SELLVORAA</div><strong>BODY FORGE</strong><small>PERSONAL FITNESS TRACKER</small></div></div>
+ <span class="pill">BETA · LOCAL MODE</span>
+</header>
+
+<section id="onboarding" class="onboarding hidden">
+ <div class="eyebrow">SELLVORAA PRESENTS</div>
+ <h1>Build your<br><span class="accent">stronger self.</span></h1>
+ <p class="muted">Welcome to BODY FORGE — your personal space to track workouts, nutrition and progress, one step at a time.</p>
+ <div class="feature-grid">
+  <div class="feature"><b>01 · TRAIN</b><span class="small">Plan workouts and save your sessions.</span></div>
+  <div class="feature"><b>02 · FUEL</b><span class="small">Log meals and keep track of water.</span></div>
+  <div class="feature"><b>03 · GROW</b><span class="small">Record weight and body measurements.</span></div>
+ </div>
+ <div class="onboarding-form">
+  <h2>Set up your profile</h2>
+  <p class="small">Add a few details to personalise your tracker. You can change them later in Settings.</p>
+  <form id="profileForm">
+   <div class="two">
+    <div class="field"><label for="profileAge">Age</label><input id="profileAge" type="number" min="13" max="100" placeholder="e.g. 20" required></div>
+    <div class="field"><label for="profileHeight">Height (cm)</label><input id="profileHeight" type="number" min="100" max="250" step="0.1" placeholder="e.g. 170" required></div>
+   </div>
+   <div class="field"><label for="profileWeight">Current weight (kg)</label><input id="profileWeight" type="number" min="20" max="400" step="0.1" placeholder="e.g. 65" required></div>
+   <div class="field"><label for="profileGoal">Main fitness goal</label>
+    <select id="profileGoal" required>
+     <option value="">Choose your goal</option>
+     <option value="Build strength">Build strength</option>
+     <option value="Build muscle">Build muscle</option>
+     <option value="Improve fitness">Improve overall fitness</option>
+     <option value="Improve endurance">Improve endurance</option>
+     <option value="Maintain fitness">Maintain current fitness</option>
+    </select>
+   </div>
+   <button class="primary" type="submit">Create my profile →</button>
+  </form>
+  <p class="small">Your profile and tracker entries stay in this browser on this device. BODY FORGE does not provide medical advice.</p>
+ </div>
+</section>
+
+<div id="mainAppContent">
+<div class="row"><div><div class="muted-label">YOUR FITNESS JOURNEY</div><h1 id="greeting">Let's get stronger.</h1><div class="muted">Small steps. Consistent progress.</div></div><div class="pill" id="today"></div></div>
+<nav class="tabs" id="tabs" aria-label="Main navigation">
+ <button class="active" data-page="dashboard" aria-current="page">Dashboard</button><button data-page="workout">Workout</button><button data-page="nutrition">Nutrition</button><button data-page="progress">Progress</button><button data-page="settings">Settings</button>
+</nav>
+
+<section id="dashboard" class="page">
+ <div class="grid">
+  <div class="card"><div class="muted-label">Weight</div><div class="metric" id="dashWeight">--</div><div class="small">Latest entry</div></div>
+  <div class="card"><div class="muted-label">Workouts</div><div class="metric" id="dashWorkouts">0</div><div class="small">Sessions saved</div></div>
+  <div class="card"><div class="muted-label">Calories</div><div class="metric" id="dashCalories">0</div><div class="small">Today's food</div></div>
+  <div class="card"><div class="muted-label">Water</div><div class="metric" id="dashWater">0 / 8</div><div class="small">Glasses today</div></div>
+ </div>
+ <div class="two">
+  <div class="card"><h2>Today's focus</h2><div class="row"><span>Daily water goal</span><strong id="waterPct">0%</strong></div><div class="bar"><span id="waterBar" style="width:0%"></span></div><p class="small">Track your water intake in Nutrition.</p><button class="secondary" onclick="go('nutrition')">Open nutrition →</button></div>
+  <div class="card"><h2>Quick actions</h2><div class="actions"><button class="primary" onclick="go('workout')">Start workout</button><button class="secondary" onclick="go('progress')">Log weight</button><button class="secondary" onclick="go('nutrition')">Add food</button></div><p class="small">Your entries are saved on this device in this browser.</p></div>
+ </div>
+ <div class="card"><div class="row"><h2>Recent activity</h2><span class="tag">YOUR JOURNEY</span></div><div id="recentActivity" class="muted">Your recent workouts and progress entries will appear here.</div></div>
+</section>
+
+<section id="workout" class="page hidden">
+ <div class="row"><div><h2>Workout Studio</h2><div class="small">Build a session and record each exercise.</div></div><span class="pill">TRAIN</span></div>
+ <div class="two">
+  <div class="card">
+   <h3>Exercise library</h3>
+   <div class="field"><label>Choose exercise</label><select id="exerciseSelect"><option>Push-ups</option><option>Squats</option><option>Bench Press</option><option>Deadlift</option><option>Pull-ups</option><option>Shoulder Press</option><option>Plank</option><option>Bicep Curls</option><option>Walking</option></select></div>
+   <div class="two"><div class="field"><label>Sets</label><input id="setsInput" type="number" min="1" value="3"></div><div class="field"><label>Target reps / seconds</label><input id="repsInput" type="number" min="1" value="12"></div></div>
+   <button class="primary" id="addExercise">Add to session</button>
+  </div>
+  <div class="card">
+   <h3>Rest timer</h3><div class="metric accent" id="timerDisplay">01:00</div>
+   <div class="actions"><button class="secondary" data-seconds="30">30s</button><button class="secondary" data-seconds="60">60s</button><button class="secondary" data-seconds="90">90s</button><button class="secondary" data-seconds="120">120s</button></div>
+   <div class="actions" style="margin-top:10px"><button class="primary" id="timerStart">Start</button><button class="secondary" id="timerReset">Reset</button></div>
+  </div>
+ </div>
+ <div class="card"><div class="row"><h2>Current session</h2><button class="secondary" id="finishWorkout">Finish workout</button></div><div id="sessionList" class="muted">No exercises added yet.</div></div>
+ <div class="card"><h2>Workout history</h2><div id="workoutHistory" class="muted">No completed sessions yet.</div></div>
+</section>
+
+<section id="nutrition" class="page hidden">
+ <div class="row"><div><h2>Nutrition Studio</h2><div class="small">Log meals and monitor your daily intake.</div></div><span class="pill">FUEL</span></div>
+ <div class="grid">
+  <div class="card"><div class="muted-label">Calories</div><div class="metric" id="calTotal">0</div><div class="small">kcal eaten today</div></div>
+  <div class="card"><div class="muted-label">Protein</div><div class="metric" id="proteinTotal">0g</div><div class="small">today</div></div>
+  <div class="card"><div class="muted-label">Carbs</div><div class="metric" id="carbTotal">0g</div><div class="small">today</div></div>
+  <div class="card"><div class="muted-label">Fat</div><div class="metric" id="fatTotal">0g</div><div class="small">today</div></div>
+ </div>
+ <div class="two">
+  <div class="card"><h3>Add food</h3>
+   <div class="field"><label>Food</label><select id="foodSelect"><option value="Boiled egg|78|6|1|5">Boiled egg · 78 kcal</option><option value="Banana|105|1|27|0">Banana · 105 kcal</option><option value="Chicken breast 100g|165|31|0|4">Chicken breast 100g · 165 kcal</option><option value="Cooked rice 150g|195|4|43|0.5">Cooked rice 150g · 195 kcal</option><option value="Oats 50g|190|7|32|4">Oats 50g · 190 kcal</option><option value="Milk 250ml|150|8|12|8">Milk 250ml · 150 kcal</option><option value="Paneer 100g|265|18|4|20">Paneer 100g · 265 kcal</option><option value="Almonds 30g|174|6|6|15">Almonds 30g · 174 kcal</option></select></div>
+   <div class="field"><label>Meal</label><select id="mealSelect"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option></select></div>
+   <button class="primary" id="addFood">Add food</button><p class="small">Sample nutrition values; actual values vary by serving and preparation.</p>
+  </div>
+  <div class="card"><h3>Water intake</h3><div class="metric accent" id="waterCount">0 / 8</div><div class="actions"><button class="primary" id="waterAdd">+ Glass</button><button class="secondary" id="waterRemove">− Glass</button></div><div class="bar"><span id="waterProgress" style="width:0%"></span></div></div>
+ </div>
+ <div class="card"><h2>Food diary</h2><div id="foodDiary" class="muted">No food logged today.</div></div>
+</section>
+
+<section id="progress" class="page hidden">
+ <div class="row"><div><h2>Progress Studio</h2><div class="small">Record body metrics over time.</div></div><span class="pill">GROW</span></div>
+ <div class="two">
+  <div class="card"><h3>New progress entry</h3>
+   <div class="field"><label>Date</label><input id="progressDate" type="date"></div>
+   <div class="field"><label>Weight (kg)</label><input id="weightInput" type="number" min="1" step="0.1" placeholder="e.g. 65"></div>
+   <div class="two"><div class="field"><label>Waist (cm)</label><input id="waistInput" type="number" step="0.1"></div><div class="field"><label>Chest (cm)</label><input id="chestInput" type="number" step="0.1"></div></div>
+   <div class="two"><div class="field"><label>Arms (cm)</label><input id="armsInput" type="number" step="0.1"></div><div class="field"><label>Hips (cm)</label><input id="hipsInput" type="number" step="0.1"></div></div>
+   <div class="field"><label>Notes (optional)</label><textarea id="progressNotes" rows="2" placeholder="How are you feeling?"></textarea></div>
+   <button class="primary" id="saveProgress">Save entry</button>
+  </div>
+  <div class="card"><h3>Weight trend</h3><div id="weightTrend" class="muted">Add at least one entry to see your trend.</div><div class="field"><label>Target weight (kg)</label><input id="targetWeight" type="number" step="0.1" placeholder="Set your target"></div></div>
+ </div>
+ <div class="card"><h2>Progress history</h2><div id="progressHistory" class="muted">No entries yet.</div></div>
+</section>
+
+<section id="settings" class="page hidden">
+ <h2>Settings & data</h2>
+ <div class="card"><h3>Your fitness profile</h3><div id="profileSummary" class="small">No profile set up yet.</div><div class="actions" style="margin-top:10px"><button class="secondary" id="editProfile">Edit profile</button></div></div>
+ <div class="card"><h3>Local data storage</h3><p class="small">This first version stores your entries in this browser on this device. Clearing browser data may erase them. Cloud sync and user accounts are not connected yet.</p><div class="actions"><button class="primary" id="exportData">Export backup (JSON)</button><button class="secondary" id="importDataButton">Import / restore backup</button><button class="danger" id="clearData">Clear all app data</button><input id="importData" type="file" accept=".json,application/json" hidden></div><p class="small">Restore a previous BODY FORGE JSON backup. Importing replaces the data currently stored in this browser.</p></div>
+ <div class="card"><h3>About BODY FORGE</h3><p class="small">A mobile-first personal fitness tracker by SELLVORAA Digital Products. Food values are estimates and fitness targets should be chosen to suit your needs.</p><div class="tag">VERSION 0.6 · SELLVORAA EDITION · HTTPS LOCAL MODE</div></div>
+</section>
+<div class="navhint">BODY FORGE · BUILD YOUR STRONGER SELF<br><span style="color:var(--green);letter-spacing:2px;font-weight:800">A SELLVORAA DIGITAL PRODUCT</span></div>
+</div>
+<script>
+// Best-effort request to keep this site's local data persistent on supported secure origins.
+if (navigator.storage && navigator.storage.persist) {
+  navigator.storage.persist().catch(()=>{});
+}
+const KEY='bodyforge_v1';
+const todayKey=()=>new Date().toISOString().slice(0,10);
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{workouts:[],foods:[],water:{},progress:[],target:'',profile:null};
+let session=[],timerValue=60,timerInterval=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(page).classList.remove('hidden');document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);b.setAttribute('aria-current',b.dataset.page===page?'page':'false')});renderAll()}
+$('tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
+$('today').textContent=new Date().toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+
+$('progressDate').value=todayKey();
+function showOnboarding(){
+ const needsSetup=!(state.profile&&state.profile.completed);
+ $('onboarding').classList.toggle('hidden',!needsSetup);
+ $('mainAppContent').classList.toggle('hidden',needsSetup);
+ if(!needsSetup){
+  $('greeting').textContent=state.profile&&state.profile.name?`Let's get stronger, ${state.profile.name}.`:"Let's get stronger.";
+ }
+}
+$('profileForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const age=+$('profileAge').value,height=+$('profileHeight').value,weight=+$('profileWeight').value,goal=$('profileGoal').value;
+ if(age<13||age>100||height<100||height>250||weight<20||weight>400||!goal){alert('Please check your profile details.');return;}
+ state.profile={age,height,weight,goal,completed:true};
+ if(!state.progress.length)state.progress.push({id:Date.now(),date:todayKey(),weight,waist:0,chest:0,arms:0,hips:0,notes:'Starting weight from profile setup'});
+ save();
+ showOnboarding();
+ go('dashboard');
+});
+
+function todayFoods(){return state.foods.filter(x=>x.date===todayKey())}
+function todayWater(){return state.water[todayKey()]||0}
+function renderProfile(){
+ const p=state.profile;
+ $('profileSummary').textContent=p&&p.completed?`${p.age} years · ${p.height} cm · ${p.weight} kg · Goal: ${p.goal}`:'No profile set up yet.';
+}
+$('editProfile').onclick=()=>{
+ const p=state.profile||{};
+ $('profileAge').value=p.age||'';
+ $('profileHeight').value=p.height||'';
+ $('profileWeight').value=p.weight||'';
+ $('profileGoal').value=p.goal||'';
+ $('mainAppContent').classList.add('hidden');
+ $('onboarding').classList.remove('hidden');
+};
+function renderDashboard(){
+ let latest=state.progress.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
+ $('dashWeight').textContent=latest?latest.weight+' kg':'--';
+ $('dashWorkouts').textContent=state.workouts.length;
+ $('dashCalories').textContent=todayFoods().reduce((a,x)=>a+x.cal,0);
+ $('dashWater').textContent=todayWater()+' / 8';
+ let pct=Math.min(100,todayWater()/8*100);$('waterPct').textContent=pct+'%';$('waterBar').style.width=pct+'%';
+ let recent=[...state.workouts.slice(-3).reverse().map(x=>`Workout · ${x.date} · ${x.exercises.length} exercises`),...state.progress.slice(-3).reverse().map(x=>`Weight · ${x.date} · ${x.weight} kg`)].slice(0,5);
+ $('recentActivity').innerHTML=recent.length?recent.map(x=>`<div class="food-row">${escapeHTML(x)}</div>`).join(''):'<div class="empty-state"><strong>Your journey starts here</strong>Save a workout or progress entry and it will appear here.</div>';
+}
+function renderWorkout(){
+ $('sessionList').innerHTML=session.length?session.map((x,i)=>`<div class="item"><div class="row"><div><strong>${escapeHTML(x.name)}</strong><span class="small">${x.sets} sets · ${x.reps} reps/seconds</span></div><button class="danger" data-remove="${i}">Remove</button></div><div class="field"><label>Weight (kg, optional)</label><input type="number" min="0" step=".5" value="${x.weight}" data-weight="${i}"></div></div>`).join(''):'No exercises added yet.';
+ $('workoutHistory').innerHTML=state.workouts.length?state.workouts.slice().reverse().map(x=>`<div class="history-row"><div><strong>${escapeHTML(x.date)}</strong><div class="small">${x.exercises.map(e=>escapeHTML(e.name)).join(', ')}</div></div><span class="tag">${x.exercises.length} exercises</span></div>`).join(''):'<div class="empty-state"><strong>No workouts saved yet</strong>Your completed sessions will show up here.</div>';
+}
+$('addExercise').onclick=()=>{let name=$('exerciseSelect').value,sets=+$('setsInput').value,reps=+$('repsInput').value;if(sets<1||reps<1)return alert('Enter valid sets and reps.');session.push({name,sets,reps,weight:0});renderWorkout()};
+$('sessionList').addEventListener('click',e=>{let i=e.target.dataset.remove;if(i!==undefined){session.splice(+i,1);renderWorkout()}});
+$('sessionList').addEventListener('change',e=>{let i=e.target.dataset.weight;if(i!==undefined)session[+i].weight=+e.target.value||0});
+$('finishWorkout').onclick=()=>{if(!session.length)return alert('Add at least one exercise first.');state.workouts.push({date:todayKey(),exercises:[...session]});session=[];save();alert('Workout saved on this device!')};
+document.querySelectorAll('[data-seconds]').forEach(b=>b.onclick=()=>{timerValue=+b.dataset.seconds;updateTimer();stopTimer()});
+function updateTimer(){$('timerDisplay').textContent=String(Math.floor(timerValue/60)).padStart(2,'0')+':'+String(timerValue%60).padStart(2,'0')}
+function stopTimer(){if(timerInterval)clearInterval(timerInterval);timerInterval=null;$('timerStart').textContent='Start'}
+$('timerStart').onclick=()=>{if(timerInterval){stopTimer();return}$('timerStart').textContent='Pause';timerInterval=setInterval(()=>{timerValue--;updateTimer();if(timerValue<=0){stopTimer();alert('Rest time complete!')}},1000)};
+$('timerReset').onclick=()=>{stopTimer();timerValue=60;updateTimer()};
+function renderNutrition(){
+ let f=todayFoods(),sum=k=>f.reduce((a,x)=>a+x[k],0);
+ $('calTotal').textContent=Math.round(sum('cal'));$('proteinTotal').textContent=Math.round(sum('p'))+'g';$('carbTotal').textContent=Math.round(sum('c'))+'g';$('fatTotal').textContent=Math.round(sum('fat'))+'g';
+ $('waterCount').textContent=todayWater()+' / 8';$('waterProgress').style.width=Math.min(100,todayWater()/8*100)+'%';
+ $('foodDiary').innerHTML=f.length?f.map(x=>`<div class="food-row"><div><strong>${escapeHTML(x.name)}</strong><span class="small">${escapeHTML(x.meal)} · P ${x.p}g · C ${x.c}g · F ${x.fat}g</span></div><div><strong>${x.cal} kcal</strong><button class="danger" data-food-remove="${x.id}" style="padding:5px 8px;margin-top:4px">Remove</button></div></div>`).join(''):'<div class="empty-state"><strong>No meals logged yet</strong>Add your first meal to start your food diary.</div>';
+}
+$('addFood').onclick=()=>{let [name,cal,p,c,fat]=$('foodSelect').value.split('|');state.foods.push({id:Date.now(),date:todayKey(),name,cal:+cal,p:+p,c:+c,fat:+fat,meal:$('mealSelect').value});save()};
+$('foodDiary').addEventListener('click',e=>{let id=e.target.dataset.foodRemove;if(id){state.foods=state.foods.filter(x=>String(x.id)!==id);save()}});
+$('waterAdd').onclick=()=>{state.water[todayKey()]=Math.min(20,todayWater()+1);save()};
+$('waterRemove').onclick=()=>{state.water[todayKey()]=Math.max(0,todayWater()-1);save()};
+function renderProgress(){
+ $('targetWeight').value=state.target||'';
+ $('progressHistory').innerHTML=state.progress.length?state.progress.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="history-row"><div><strong>${escapeHTML(x.date)} · ${x.weight} kg</strong><div class="small">Waist ${x.waist||'—'} · Chest ${x.chest||'—'} · Arms ${x.arms||'—'} · Hips ${x.hips||'—'} cm</div>${x.notes?`<div class="small">${escapeHTML(x.notes)}</div>`:''}</div><button class="danger" data-progress-remove="${x.id}">Delete</button></div>`).join(''):'<div class="empty-state"><strong>No progress entries yet</strong>Record your first measurement to begin tracking.</div>';
+ let sorted=state.progress.slice().sort((a,b)=>a.date.localeCompare(b.date));
+ $('weightTrend').innerHTML=sorted.length?`<div class="metric accent">${sorted[sorted.length-1].weight} kg</div><div class="small">${sorted.length} recorded entries</div>${sorted.map(x=>`<div class="food-row"><span>${escapeHTML(x.date)}</span><strong>${x.weight} kg</strong></div>`).join('')}`:'Add at least one entry to see your trend.';
+}
+$('saveProgress').onclick=()=>{let weight=+$('weightInput').value;if(!weight||weight<=0)return alert('Enter a valid weight.');state.progress.push({id:Date.now(),date:$('progressDate').value||todayKey(),weight,waist:+$('waistInput').value||0,chest:+$('chestInput').value||0,arms:+$('armsInput').value||0,hips:+$('hipsInput').value||0,notes:$('progressNotes').value.trim()});$('weightInput').value='';$('progressNotes').value='';save();alert('Progress entry saved!')};
+$('progressHistory').addEventListener('click',e=>{let id=e.target.dataset.progressRemove;if(id){state.progress=state.progress.filter(x=>String(x.id)!==id);save()}});
+$('targetWeight').onchange=()=>{state.target=$('targetWeight').value;save()};
+$('exportData').onclick=()=>{
+ let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+ let url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='body-forge-backup-'+todayKey()+'.json';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('importDataButton').onclick=()=>$('importData').click();
+$('importData').onchange=async e=>{
+ const file=e.target.files&&e.target.files[0];
+ if(!file)return;
+ try{
+  const imported=JSON.parse(await file.text());
+  const valid=imported&&typeof imported==='object'&&!Array.isArray(imported)
+   &&Array.isArray(imported.workouts)&&Array.isArray(imported.foods)
+   &&imported.water&&typeof imported.water==='object'&&!Array.isArray(imported.water)
+   &&Array.isArray(imported.progress);
+  if(!valid)throw new Error('This file is not a valid BODY FORGE backup.');
+  if(!confirm('Restore this backup? Your current BODY FORGE data in this browser will be replaced. Export your current data first if you want to keep it.'))return;
+  state={
+   workouts:imported.workouts,
+   foods:imported.foods,
+   water:imported.water,
+   progress:imported.progress,
+   target:typeof imported.target==='string'||typeof imported.target==='number'?String(imported.target):'',
+   profile:imported.profile&&typeof imported.profile==='object'?imported.profile:null
+  };
+  session=[];
+  save();
+  go('dashboard');
+  alert('Backup restored successfully!');
+ }catch(err){
+  alert(err.message==='This file is not a valid BODY FORGE backup.'?err.message:'Could not read this backup. Please choose a valid BODY FORGE JSON backup.');
+ }finally{
+  e.target.value='';
+ }
+};
+$('clearData').onclick=()=>{if(confirm('Permanently clear all BODY FORGE data stored in this browser? Export a backup first if needed.')){localStorage.removeItem(KEY);state={workouts:[],foods:[],water:{},progress:[],target:'',profile:null};session=[];renderAll();showOnboarding();go('dashboard')}};
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderAll(){renderDashboard();renderWorkout();renderNutrition();renderProgress();renderProfile()}
+renderAll();updateTimer();showOnboarding();
+</script>
+</body>
+</html>
