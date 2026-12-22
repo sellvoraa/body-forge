@@ -202,7 +202,7 @@ input:hover,select:hover,textarea:hover{border-color:#526452}
  <h2>Settings & data</h2>
  <div class="card"><h3>Your fitness profile</h3><div id="profileSummary" class="small">No profile set up yet.</div><div class="actions" style="margin-top:10px"><button class="secondary" id="editProfile">Edit profile</button></div></div>
  <div class="card"><h3>Local data storage</h3><p class="small">This first version stores your entries in this browser on this device. Clearing browser data may erase them. Cloud sync and user accounts are not connected yet.</p><div class="actions"><button class="primary" id="exportData">Export backup (JSON)</button><button class="secondary" id="importDataButton">Import / restore backup</button><button class="danger" id="clearData">Clear all app data</button><input id="importData" type="file" accept=".json,application/json" hidden></div><p class="small">Restore a previous BODY FORGE JSON backup. Importing replaces the data currently stored in this browser.</p></div>
- <div class="card"><h3>About BODY FORGE</h3><p class="small">A mobile-first personal fitness tracker by SELLVORAA Digital Products. Food values are estimates and fitness targets should be chosen to suit your needs.</p><div class="tag">VERSION 0.6 · SELLVORAA EDITION · HTTPS LOCAL MODE</div></div>
+ <div class="card"><h3>About BODY FORGE</h3><p class="small">A mobile-first personal fitness tracker by SELLVORAA Digital Products. Food values are estimates and fitness targets should be chosen to suit your needs.</p><div class="tag">VERSION 0.7 · SELLVORAA EDITION · HTTPS LOCAL MODE</div></div>
 </section>
 <div class="navhint">BODY FORGE · BUILD YOUR STRONGER SELF<br><span style="color:var(--green);letter-spacing:2px;font-weight:800">A SELLVORAA DIGITAL PRODUCT</span></div>
 </div>
@@ -217,8 +217,24 @@ let state=JSON.parse(localStorage.getItem(KEY)||'null')||{workouts:[],foods:[],w
 let session=[],timerValue=60,timerInterval=null;
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
+function playTabSound(){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  const ctx=playTabSound.ctx||(playTabSound.ctx=new AudioCtx());
+  if(ctx.state==='suspended')ctx.resume();
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type='sine';
+  osc.frequency.setValueAtTime(620,ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(780,ctx.currentTime+0.045);
+  gain.gain.setValueAtTime(0.052,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.095);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start();osc.stop(ctx.currentTime+0.10);
+ }catch(err){}
+}
 function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(page).classList.remove('hidden');document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);b.setAttribute('aria-current',b.dataset.page===page?'page':'false')});renderAll()}
-$('tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
+$('tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b){playTabSound();go(b.dataset.page)}});
 $('today').textContent=new Date().toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
 
 $('progressDate').value=todayKey();
